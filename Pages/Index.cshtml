@@ -1,0 +1,32 @@
+﻿@page
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5 text-center">
+    <h1 class="display-4 fw-bold">🎓 Student Support & Complaint CRM</h1>
+    <p class="lead text-muted">BL3004 – Database Systems in Business | Spring 2026 | FAST-NUCES</p>
+    <hr />
+
+    <div class="row justify-content-center mt-4 g-4">
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">👨‍🎓 Students</h3>
+                    <p class="card-text">Add, view, edit, and delete student records.</p>
+                    <a href="/Students" class="btn btn-primary">Manage Students</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">📋 Complaints</h3>
+                    <p class="card-text">Track and manage all student complaints.</p>
+                    <a href="/Complaints" class="btn btn-danger">Manage Complaints</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

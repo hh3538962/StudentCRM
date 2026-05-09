@@ -1,0 +1,49 @@
+@page
+@model StudentCRM.Pages.Complaints.EditModel
+
+<div class="container mt-4">
+    <h2>✏️ Edit Complaint</h2>
+    <hr />
+
+    <form method="post">
+        <input type="hidden" asp-for="Complaint.ComplaintID" />
+
+        <div class="mb-3">
+            <label class="form-label">Title *</label>
+            <input asp-for="Complaint.Title" class="form-control" />
+            <span asp-validation-for="Complaint.Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea asp-for="Complaint.Description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Student *</label>
+            <select asp-for="Complaint.StudentID" asp-items="Model.Students" class="form-select">
+                <option value="">-- Select Student --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category *</label>
+            <select asp-for="Complaint.CategoryID" asp-items="Model.Categories" class="form-select">
+                <option value="">-- Select Category --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select asp-for="Complaint.Status" asp-items="Model.StatusOptions" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date Submitted</label>
+            <input asp-for="Complaint.SubmittedDate" type="date" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-warning">Update Complaint</button>
+        <a href="/Complaints" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

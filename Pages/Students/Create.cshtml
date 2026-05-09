@@ -1,0 +1,37 @@
+@page
+@model StudentCRM.Pages.Students.CreateModel
+
+<div class="container mt-4">
+    <h2>➕ Add New Student</h2>
+    <hr />
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Full Name *</label>
+            <input asp-for="Student.Name" class="form-control" placeholder="e.g. Ali Raza" />
+            <span asp-validation-for="Student.Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email *</label>
+            <input asp-for="Student.Email" class="form-control" placeholder="e.g. ali@nu.edu.pk" />
+            <span asp-validation-for="Student.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input asp-for="Student.Phone" class="form-control" placeholder="e.g. 0300-1234567" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Department *</label>
+            <select asp-for="Student.DeptID" asp-items="Model.Departments" class="form-select">
+                <option value="">-- Select Department --</option>
+            </select>
+            <span asp-validation-for="Student.DeptID" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Student</button>
+        <a href="/Students" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,50 @@
+@page
+@model StudentCRM.Pages.Complaints.CreateModel
+
+<div class="container mt-4">
+    <h2>➕ Add New Complaint</h2>
+    <hr />
+
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Title *</label>
+            <input asp-for="Complaint.Title" class="form-control" placeholder="e.g. Grade not updated" />
+            <span asp-validation-for="Complaint.Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea asp-for="Complaint.Description" class="form-control" rows="3"
+                      placeholder="Describe the complaint in detail..."></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Student *</label>
+            <select asp-for="Complaint.StudentID" asp-items="Model.Students" class="form-select">
+                <option value="">-- Select Student --</option>
+            </select>
+            <span asp-validation-for="Complaint.StudentID" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category *</label>
+            <select asp-for="Complaint.CategoryID" asp-items="Model.Categories" class="form-select">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="Complaint.CategoryID" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select asp-for="Complaint.Status" asp-items="Model.StatusOptions" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date Submitted</label>
+            <input asp-for="Complaint.SubmittedDate" type="date" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Complaint</button>
+        <a href="/Complaints" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

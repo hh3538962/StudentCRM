@@ -1,0 +1,45 @@
+@page
+@model StudentCRM.Pages.Students.IndexModel
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>👨‍🎓 Students List</h2>
+        <a href="/Students/Create" class="btn btn-primary">+ Add Student</a>
+    </div>
+
+    @if (Model.Students.Count == 0)
+    {
+        <div class="alert alert-info">No students found. Add one!</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.Students)
+                {
+                    <tr>
+                        <td>@s.StudentID</td>
+                        <td>@s.Name</td>
+                        <td>@s.Email</td>
+                        <td>@s.Phone</td>
+                        <td>@s.DeptName</td>
+                        <td>
+                            <a href="/Students/Edit?id=@s.StudentID" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="/Students/Delete?id=@s.StudentID" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
